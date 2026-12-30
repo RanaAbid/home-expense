@@ -1,0 +1,188 @@
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 105
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Home Expenses', 1 => 'Monthly report · January 2027']) D:\wamp64\www\home-expense\modules\reports\index.php:105
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Income', 1 => '289450.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Fixed', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Random', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Total expenses', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Paid', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Unpaid', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Balance', 1 => '289450.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Savings rate %', 1 => '100.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Grocery', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Utilities (Gas/Electricity/Water)', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Internet & Mobile', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Transport/Fuel', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Maid & Home Help', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Committee', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Rent/Maintenance', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Medical', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Education', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Shopping', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Dining Out', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Charity/Zakat', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Family Support', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 106
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:16:00 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Miscellaneous', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:106
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 117
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Home Expenses', 1 => 'Monthly report · January 2027']) D:\wamp64\www\home-expense\modules\reports\index.php:117
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Income', 1 => '289460.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Fixed', 1 => '84500.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Random', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Total expenses', 1 => '84500.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Paid', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Unpaid', 1 => '84500.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Balance', 1 => '204960.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Savings rate %', 1 => '70.81']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Committee', 1 => '67500.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Maid & Home Help', 1 => '10000.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Internet & Mobile', 1 => '5000.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Transport/Fuel', 1 => '2000.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Grocery', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Utilities (Gas/Electricity/Water)', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Rent/Maintenance', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Medical', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Education', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Shopping', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Dining Out', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Charity/Zakat', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Family Support', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'Miscellaneous', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Deprecated:  fputcsv(): the $escape parameter must be provided as its default value will change in D:\wamp64\www\home-expense\modules\reports\index.php on line 118
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP Stack trace:
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   1. {main}() D:\wamp64\www\home-expense\modules\reports\index.php:0
+[30-Dec-2026 16:18:31 Asia/Karachi] PHP   2. fputcsv($stream = resource(3) of type (stream), $fields = [0 => 'QA Temp Cat', 1 => '0.00']) D:\wamp64\www\home-expense\modules\reports\index.php:118

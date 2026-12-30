@@ -1,0 +1,10 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^login\.php$ modules/login/login.php [L,QSA]
+  RewriteRule ^logout\.php$ modules/login/logout.php [L,QSA]
+  RewriteRule ^(dashboard|income|expenses|fixed|categories|budgets|savings|committee|udhaar|reports|settings|backup|guide)\.php$ modules/$1/index.php [L,QSA]
+  RewriteRule ^attachment\.php$ modules/expenses/attachment.php [L,QSA]
+</IfModule>
