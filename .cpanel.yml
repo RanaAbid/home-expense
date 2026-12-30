@@ -1,0 +1,14 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/qnvotech/home-expense.qnvotech.com/
+    - /bin/mkdir -p $DEPLOYPATH/config $DEPLOYPATH/logs $DEPLOYPATH/uploads/bills
+    - /bin/cp -f index.php README.md .htaccess $DEPLOYPATH/
+    - /bin/cp -R assets database includes modules $DEPLOYPATH/
+    - /bin/cp -f config/.htaccess $DEPLOYPATH/config/.htaccess
+    - /bin/cp -f config/config.example.php $DEPLOYPATH/config/config.example.php
+    - /bin/cp -f logs/.htaccess $DEPLOYPATH/logs/.htaccess
+    - /bin/cp -f logs/index.html $DEPLOYPATH/logs/index.html
+    - /bin/cp -f uploads/.htaccess $DEPLOYPATH/uploads/.htaccess
+    - /bin/cp -f uploads/bills/.htaccess $DEPLOYPATH/uploads/bills/.htaccess
+    - /bin/cp -f uploads/bills/index.html $DEPLOYPATH/uploads/bills/index.html

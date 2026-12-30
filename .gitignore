@@ -1,0 +1,21 @@
+# Local secrets and install state
+/config/config.php
+/config/installed.lock
+
+# Runtime logs (keep folder placeholders)
+/logs/*
+!/logs/.htaccess
+!/logs/index.html
+
+# Uploaded bill files (keep folder placeholders)
+/uploads/bills/*
+!/uploads/bills/.htaccess
+!/uploads/bills/index.html
+
+# Downloaded app backups
+/home-expenses-backup-*.json
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store

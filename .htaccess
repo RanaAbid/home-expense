@@ -3,6 +3,10 @@ DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteCond %{HTTP_HOST} !^localhost(:[0-9]+)?$ [NC]
+  RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   RewriteRule ^login\.php$ modules/login/login.php [L,QSA]
   RewriteRule ^logout\.php$ modules/login/logout.php [L,QSA]
   RewriteRule ^(dashboard|income|expenses|fixed|categories|budgets|savings|committee|udhaar|reports|settings|backup|guide)\.php$ modules/$1/index.php [L,QSA]
