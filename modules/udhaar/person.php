@@ -98,8 +98,11 @@ foreach ($events as &$ev) {
         $runDena = max(0, $runDena - $amt);
     }
     $ev['balance'] = udhaar_balance_label($runLena, $runDena);
+    $ev['bal_lena'] = $runLena;
+    $ev['bal_dena'] = $runDena;
 }
 unset($ev);
+$methods = payment_methods();
 
 $pageTitle = $person['name'];
 $pageSubtitle = 'Person khata: udhaar aur wapsi';
@@ -122,28 +125,52 @@ require dirname(__DIR__, 2) . '/includes/header.php';
 <div class="khata-kpis mb-3">
   <div class="kpi-card"><div class="label">Lena hai</div><div class="value"><?= e(format_pkr_paisa($lena)) ?></div></div>
   <div class="kpi-card"><div class="label">Dena hai</div><div class="value"><?= e(format_pkr_paisa($dena)) ?></div></div>
-  <div class="kpi-card"><div class="label">Net balance</div><div class="value" style="font-size:1.15rem"><?= e(udhaar_balance_label($lena, $dena)) ?></div></div>
+  <div class="kpi-card"><div class="label">Net balance</div><div class="value value-sm"><?= e(udhaar_balance_label($lena, $dena)) ?></div></div>
   <div class="kpi-card"><div class="label">Records</div><div class="value"><?= count($events) ?></div></div>
 </div>
 <?php if (!empty($person['note']) || !empty($person['phone'])): ?>
   <div class="lux-card mb-3"><?php if (!empty($person['phone'])): ?><div>Phone: <?= e($person['phone']) ?></div><?php endif; ?><?php if (!empty($person['note'])): ?><div><?= e($person['note']) ?></div><?php endif; ?></div>
 <?php endif; ?>
 
-<h2 class="section-head">Khata history</h2>
-<p class="muted">Har udhaar aur har wapsi date aur time ke sath save rehti hai. Balance har record ke baad update hota hai.</p>
+<section class="lux-card khata-ledger mb-3">
+  <div class="khata-ledger-head">
+    <div>
+      <h2>Khata history</h2>
+      <p>Har udhaar aur har wapsi date aur time ke sath save rehti hai. Balance har record ke baad update hota hai.</p>
+    </div>
+    <div class="khata-ledger-count"><?= count($events) ?> record<?= count($events) === 1 ? '' : 's' ?></div>
+  </div>
 <?php if (!$events): ?>
-  <div class="lux-card empty-state mb-3">Is person ka koi record nahi. Udhaar diya ya liya add karo.</div>
+  <div class="empty-state">Is person ka koi record nahi. Udhaar diya ya liya add karo.</div>
 <?php else: ?>
-<div class="table-wrap mb-3"><table class="table-lux khata-history"><thead><tr><th>Date & time</th><th>Record</th><th>Amount</th><th>Balance</th><th></th></tr></thead><tbody>
-<?php foreach ($events as $ev): ?>
+<div class="table-wrap"><table class="table-lux khata-history"><thead><tr><th>Date</th><th>Particulars</th><th class="num">Amount</th><th class="num">Balance</th><th></th></tr></thead><tbody>
+<?php foreach ($events as $ev):
+    $kindClass = $ev['kind']==='entry' ? ($ev['type']==='lena'?'took':'gave') : ($ev['type']==='lena'?'gave':'took');
+    $clock = time_input($ev['time'] ?? null);
+    $net = (int) $ev['bal_lena'] - (int) $ev['bal_dena'];
+?>
 <tr>
-  <td data-label="Date & time"><div class="nowrap"><?= e(format_date($ev['date'], $ev['time'])) ?></div><?php if ($ev['note']): ?><div class="muted khata-note"><?= e($ev['note']) ?></div><?php endif; ?></td>
-  <td data-label="Record" class="<?= $ev['kind']==='entry' ? ($ev['type']==='lena'?'took':'gave') : ($ev['type']==='lena'?'gave':'took') ?>">
-    <?= e($ev['label']) ?>
-    <div class="muted"><?= e($ev['method']) ?></div>
+  <td data-label="Date" class="khata-when">
+    <div class="khata-date"><?= e(format_date($ev['date'])) ?></div>
+    <?php if ($clock !== ''): ?><div class="khata-time"><?= e(date('h:i A', strtotime($clock))) ?></div><?php endif; ?>
   </td>
-  <td data-label="Amount" class="amount"><?= e(format_pkr($ev['amount'])) ?></td>
-  <td data-label="Balance" class="amount"><?= e($ev['balance']) ?></td>
+  <td data-label="Particulars">
+    <div class="khata-kind <?= e($kindClass) ?>"><?= e($ev['label']) ?></div>
+    <div class="khata-meta"><?= e($methods[$ev['method']] ?? ucfirst((string) $ev['method'])) ?></div>
+    <?php if ($ev['note']): ?><div class="khata-note"><?= e($ev['note']) ?></div><?php endif; ?>
+  </td>
+  <td data-label="Amount" class="amount num"><?= e(format_pkr($ev['amount'])) ?></td>
+  <td data-label="Balance" class="amount num">
+    <div class="khata-bal">
+    <?php if ($net > 0): ?>
+      <span>Lena hai</span><strong><?= e(format_pkr_paisa($net)) ?></strong>
+    <?php elseif ($net < 0): ?>
+      <span>Dena hai</span><strong><?= e(format_pkr_paisa(-$net)) ?></strong>
+    <?php else: ?>
+      <span>Clear</span><strong><?= e(format_pkr_paisa(0)) ?></strong>
+    <?php endif; ?>
+    </div>
+  </td>
   <td data-label="Actions" class="text-end khata-actions">
     <?php if (is_admin() && $ev['kind']==='payment'): ?>
       <button class="btn btn-ghost btn-sm" data-delete="<?= e(url('modules/udhaar/payment_delete.php')) ?>" data-id="<?= e(implode(',', $ev['ids'])) ?>" data-confirm="Delete this wapsi record and reopen the balance?">Delete</button>
@@ -159,6 +186,7 @@ require dirname(__DIR__, 2) . '/includes/header.php';
 <?php endforeach; ?>
 </tbody></table></div>
 <?php endif; ?>
+</section>
 
 <?php if (is_admin()): ?>
 <div class="modal fade" id="udModal" tabindex="-1"><div class="modal-dialog modal-lg"><form class="modal-content lux-modal" data-ajax action="<?= e(url('modules/udhaar/save.php')) ?>">

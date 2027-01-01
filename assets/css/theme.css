@@ -354,16 +354,50 @@ button.side-link { width: 100%; background: none; border: 0; text-align: left; c
 }
 
 .khata-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.khata-kpis .value-sm { font-size: 1.15rem; }
 .khata-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .khata-person { display: flex; flex-direction: column; gap: 10px; }
 .khata-balances { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .khata-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.khata-history .khata-actions { flex-wrap: nowrap; }
+.khata-history .btn-sm { padding: 6px 12px; }
 .khata-person a { overflow-wrap: anywhere; }
 .khata-phone { font-size: 1.05rem; letter-spacing: .02em; }
-.khata-note { white-space: normal; max-width: 280px; overflow-wrap: anywhere; }
-.khata-history .gave { color: var(--ok); font-weight: 600; }
-.khata-history .took { color: var(--bad); font-weight: 600; }
 .khata-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.khata-toolbar .btn:disabled { opacity: 1; color: var(--muted); background: transparent; border-color: var(--line); box-shadow: none; }
+.khata-ledger { padding: 22px 22px 10px; }
+.khata-ledger-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 8px; }
+.khata-ledger-head h2 { font-family: var(--serif); font-size: 1.7rem; margin: 0 0 4px; }
+.khata-ledger-head p { margin: 0; color: var(--muted); }
+.khata-ledger-count { color: var(--muted); font-size: .86rem; white-space: nowrap; padding-top: 8px; }
+.khata-history { border-spacing: 0; table-layout: fixed; }
+.khata-history th { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.khata-history th.num, .khata-history td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.khata-history td {
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 !important;
+  vertical-align: top;
+  padding: 14px 12px;
+}
+.khata-history tbody tr:last-child td { border-bottom: 0; }
+.khata-history th:nth-child(1), .khata-history td:nth-child(1) { width: 132px; }
+.khata-history th:nth-child(3), .khata-history td:nth-child(3) { width: 128px; }
+.khata-history th:nth-child(4), .khata-history td:nth-child(4) { width: 148px; }
+.khata-history th:nth-child(5), .khata-history td:nth-child(5) { width: 168px; }
+.khata-date { font-weight: 600; white-space: nowrap; }
+.khata-time, .khata-meta { color: var(--muted); font-size: .82rem; margin-top: 2px; }
+.khata-kind { font-weight: 600; }
+.khata-kind.gave { color: var(--ok); }
+.khata-kind.took { color: var(--bad); }
+.khata-note { margin-top: 6px; color: var(--ink); opacity: .86; line-height: 1.45; overflow-wrap: anywhere; }
+.khata-bal { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.khata-history td.num .khata-bal { width: 100%; }
+.khata-bal span { color: var(--muted); font-size: .78rem; font-weight: 500; }
+.khata-bal strong { font-weight: 600; }
 
 @media (max-width: 991px) {
   .khata-kpis, .khata-people { grid-template-columns: 1fr 1fr; }
@@ -376,6 +410,15 @@ button.side-link { width: 100%; background: none; border: 0; text-align: left; c
   }
   .table-lux td.text-end, .table-lux td.khata-actions { text-align: left !important; }
   .khata-actions { justify-content: flex-start; }
+  .khata-ledger { padding: 18px 14px 8px; }
+  .khata-ledger-head { flex-direction: column; gap: 4px; }
+  .khata-history, .khata-history tbody, .khata-history tr, .khata-history td { display: block; width: 100% !important; }
+  .khata-history thead { display: none; }
+  .khata-history tr { margin-bottom: 10px; background: var(--cream-2); border: 1px solid var(--line); border-radius: 16px; padding: 8px; }
+  .khata-history td { border: 0; padding: 8px; }
+  .khata-history td.num { text-align: left; }
+  .khata-bal { align-items: flex-start; }
+  .khata-history .khata-actions { flex-wrap: wrap; }
 }
 @media (max-width: 575px) {
   .khata-kpis, .khata-people, .khata-balances { grid-template-columns: 1fr; }

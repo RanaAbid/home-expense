@@ -39,7 +39,7 @@ $flashes = take_flashes();
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="<?= e(asset('css/theme.css')) ?>?v=18" rel="stylesheet">
+  <link href="<?= e(asset('css/theme.css')) ?>?v=20" rel="stylesheet">
   <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
   <script>window.HE = { csrf: <?= json_encode(csrf_token()) ?>, base: <?= json_encode(rtrim(url(''), '/')) ?>, month: <?= json_encode($month) ?> };</script>
 </head>
