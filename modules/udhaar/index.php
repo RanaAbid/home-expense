@@ -20,11 +20,16 @@ $totals = db()->query("SELECT
   FROM udhaar")->fetch();
 $peopleOpen = (int) db()->query("SELECT COUNT(DISTINCT person_id) FROM udhaar WHERE status='pending' AND person_id IS NOT NULL")->fetchColumn();
 
+$lenaExpr = "COALESCE(SUM(CASE WHEN u.status='pending' AND u.type='lena' THEN u.amount - u.paid_amount ELSE 0 END),0)";
+$denaExpr = "COALESCE(SUM(CASE WHEN u.status='pending' AND u.type='dena' THEN u.amount - u.paid_amount ELSE 0 END),0)";
+$openExpr = "COALESCE(SUM(CASE WHEN u.status='pending' THEN 1 ELSE 0 END),0)";
+$entryExpr = 'COUNT(u.id)';
+
 $sql = "SELECT p.id, p.name, p.phone, p.note,
-    COALESCE(SUM(CASE WHEN u.status='pending' AND u.type='lena' THEN u.amount - u.paid_amount ELSE 0 END),0) AS lena,
-    COALESCE(SUM(CASE WHEN u.status='pending' AND u.type='dena' THEN u.amount - u.paid_amount ELSE 0 END),0) AS dena,
-    COALESCE(SUM(CASE WHEN u.status='pending' THEN 1 ELSE 0 END),0) AS open_n,
-    COUNT(u.id) AS entry_n,
+    $lenaExpr AS lena,
+    $denaExpr AS dena,
+    $openExpr AS open_n,
+    $entryExpr AS entry_n,
     MAX(u.date) AS last_date,
     (SELECT MAX(py.paid_date) FROM udhaar_payments py JOIN udhaar ux ON ux.id = py.udhaar_id WHERE ux.person_id = p.id) AS last_pay,
     MIN(CASE WHEN u.status='pending' AND u.due_date IS NOT NULL THEN u.due_date END) AS next_due
@@ -40,18 +45,18 @@ if ($q !== '') {
 }
 $sql .= ' GROUP BY p.id, p.name, p.phone, p.note';
 if ($status === 'pending') {
-    $sql .= ' HAVING open_n > 0';
+    $sql .= " HAVING $openExpr > 0";
 } elseif ($status === 'settled') {
-    $sql .= ' HAVING open_n = 0 AND entry_n > 0';
+    $sql .= " HAVING $openExpr = 0 AND $entryExpr > 0";
 } else {
-    $sql .= ' HAVING entry_n > 0';
+    $sql .= " HAVING $entryExpr > 0";
 }
 if ($type === 'lena') {
-    $sql .= ' AND lena > 0';
+    $sql .= " AND $lenaExpr > 0";
 } elseif ($type === 'dena') {
-    $sql .= ' AND dena > 0';
+    $sql .= " AND $denaExpr > 0";
 }
-$sql .= ' ORDER BY (lena + dena) DESC, p.name ASC';
+$sql .= " ORDER BY ($lenaExpr + $denaExpr) DESC, p.name ASC";
 $stmt = db()->prepare($sql);
 $stmt->execute($args);
 $people = $stmt->fetchAll();
