@@ -88,7 +88,244 @@ function db(): PDO
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
+    if (!app_schema_ready()) {
+        ensure_time_columns($pdo);
+        ensure_udhaar_schema($pdo);
+        mark_app_schema_ready();
+    }
     return $pdo;
+}
+
+function schema_marker_path(): string
+{
+    return dirname(__DIR__) . '/logs/.schema-he-3';
+}
+
+function app_schema_ready(): bool
+{
+    return is_file(schema_marker_path());
+}
+
+function mark_app_schema_ready(): void
+{
+    $path = schema_marker_path();
+    $dir = dirname($path);
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0755, true);
+    }
+    @file_put_contents($path, date('c'), LOCK_EX);
+}
+
+function clear_app_schema_ready(): void
+{
+    $path = schema_marker_path();
+    if (is_file($path)) {
+        @unlink($path);
+    }
+}
+
+function table_columns(PDO $pdo, string $table): array
+{
+    $cols = [];
+    foreach ($pdo->query('SHOW COLUMNS FROM `' . $table . '`') as $row) {
+        $cols[$row['Field']] = true;
+    }
+    return $cols;
+}
+
+function ensure_time_columns(PDO $pdo): void
+{
+    $needed = [
+        'income' => ['income_time'],
+        'expenses' => ['expense_time', 'due_time'],
+        'savings_goals' => ['target_time'],
+        'udhaar' => ['entry_time', 'due_time'],
+    ];
+    foreach ($needed as $table => $columns) {
+        $existing = table_columns($pdo, $table);
+        foreach ($columns as $column) {
+            if (empty($existing[$column])) {
+                $pdo->exec('ALTER TABLE `' . $table . '` ADD `' . $column . '` TIME NULL');
+            }
+        }
+    }
+}
+
+function column_exists(PDO $pdo, string $table, string $column): bool
+{
+    return !empty(table_columns($pdo, $table)[$column]);
+}
+
+function table_exists(PDO $pdo, string $table): bool
+{
+    $stmt = $pdo->prepare('SELECT 1 FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ?');
+    $stmt->execute([$table]);
+    return (bool) $stmt->fetchColumn();
+}
+
+function ensure_udhaar_schema(PDO $pdo): void
+{
+    $pdo->exec(
+        'CREATE TABLE IF NOT EXISTS udhaar_people (
+            id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(120) NOT NULL,
+            phone VARCHAR(30) NULL,
+            note TEXT NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE KEY uq_udhaar_person_name (name)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+    );
+    $pdo->exec(
+        'CREATE TABLE IF NOT EXISTS udhaar_payments (
+            id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            udhaar_id INT UNSIGNED NOT NULL,
+            amount DECIMAL(12,2) NOT NULL,
+            paid_date DATE NOT NULL,
+            paid_time TIME NOT NULL,
+            payment_method VARCHAR(40) NOT NULL DEFAULT "cash",
+            note TEXT NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            KEY idx_udhaar_pay_entry (udhaar_id),
+            CONSTRAINT fk_udhaar_pay_entry FOREIGN KEY (udhaar_id) REFERENCES udhaar(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+    );
+    $cols = table_columns($pdo, 'udhaar');
+    if (empty($cols['person_id'])) {
+        $pdo->exec('ALTER TABLE udhaar ADD person_id INT UNSIGNED NULL, ADD KEY idx_udhaar_person (person_id)');
+    }
+    if (empty($cols['paid_amount'])) {
+        $pdo->exec('ALTER TABLE udhaar ADD paid_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00');
+    }
+    if (empty($cols['payment_method'])) {
+        $pdo->exec('ALTER TABLE udhaar ADD payment_method VARCHAR(40) NOT NULL DEFAULT "cash"');
+    }
+    $idx = $pdo->query("SHOW INDEX FROM udhaar WHERE Key_name = 'idx_udhaar_status'")->fetch();
+    if (!$idx) {
+        $pdo->exec('ALTER TABLE udhaar ADD KEY idx_udhaar_status (status, type)');
+    }
+    $dueIdx = $pdo->query("SHOW INDEX FROM udhaar WHERE Key_name = 'idx_udhaar_due'")->fetch();
+    if (!$dueIdx) {
+        $pdo->exec('ALTER TABLE udhaar ADD KEY idx_udhaar_due (status, due_date)');
+    }
+
+    $unlinked = (int) $pdo->query('SELECT COUNT(*) FROM udhaar WHERE person_id IS NULL OR person_id = 0')->fetchColumn();
+    if ($unlinked > 0) {
+        $names = $pdo->query('SELECT DISTINCT person_name FROM udhaar WHERE person_name <> "" AND (person_id IS NULL OR person_id = 0)')->fetchAll(PDO::FETCH_COLUMN);
+        $ins = $pdo->prepare('INSERT IGNORE INTO udhaar_people (name) VALUES (?)');
+        $find = $pdo->prepare('SELECT id FROM udhaar_people WHERE name = ?');
+        $link = $pdo->prepare('UPDATE udhaar SET person_id = ? WHERE person_name = ? AND (person_id IS NULL OR person_id = 0)');
+        foreach ($names as $name) {
+            $ins->execute([(string) $name]);
+            $find->execute([(string) $name]);
+            $personId = (int) $find->fetchColumn();
+            if ($personId > 0) {
+                $link->execute([$personId, (string) $name]);
+            }
+        }
+    }
+    $pdo->exec("UPDATE udhaar SET paid_amount = amount WHERE status = 'settled' AND paid_amount = 0");
+}
+
+function text_len(string $value): int
+{
+    return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
+}
+
+function udhaar_method(?string $method): string
+{
+    $method = (string) $method;
+    return isset(payment_methods()[$method]) ? $method : 'cash';
+}
+
+function valid_money(string $amount): bool
+{
+    $p = paisa($amount);
+    return $p > 0 && $p <= 999999999999;
+}
+
+function udhaar_upsert_person(string $name, ?string $phone = null, ?string $note = null): int
+{
+    $find = db()->prepare('SELECT id, phone, note FROM udhaar_people WHERE name = ?');
+    $find->execute([$name]);
+    $row = $find->fetch();
+    if ($row) {
+        $id = (int) $row['id'];
+        $newPhone = $phone !== null && $phone !== '' ? $phone : $row['phone'];
+        $newNote = $note !== null && $note !== '' ? $note : $row['note'];
+        if ($newPhone !== $row['phone'] || $newNote !== $row['note']) {
+            db()->prepare('UPDATE udhaar_people SET phone = ?, note = ? WHERE id = ?')->execute([$newPhone, $newNote, $id]);
+        }
+        return $id;
+    }
+    db()->prepare('INSERT INTO udhaar_people (name, phone, note) VALUES (?, ?, ?)')->execute([
+        $name,
+        $phone !== '' ? $phone : null,
+        $note !== '' ? $note : null,
+    ]);
+    return (int) db()->lastInsertId();
+}
+
+function valid_phone(?string $phone): bool
+{
+    $phone = trim((string) $phone);
+    return $phone === '' || preg_match('/^[0-9+\\-\\s]{7,30}$/', $phone) === 1;
+}
+
+function udhaar_remaining(array $row): string
+{
+    $left = paisa($row['amount'] ?? 0) - paisa($row['paid_amount'] ?? 0);
+    return from_paisa(max(0, $left));
+}
+
+function udhaar_balance_label(int $lenaPaisa, int $denaPaisa): string
+{
+    $net = $lenaPaisa - $denaPaisa;
+    if ($net > 0) {
+        return 'Lena hai ' . format_pkr_paisa($net);
+    }
+    if ($net < 0) {
+        return 'Dena hai ' . format_pkr_paisa(-$net);
+    }
+    return 'Clear';
+}
+
+function udhaar_apply_person_payment(int $personId, string $type, int $payPaisa, string $date, string $time, string $method, ?string $note): int
+{
+    $stmt = db()->prepare("SELECT * FROM udhaar WHERE person_id = ? AND type = ? AND status = 'pending' ORDER BY date ASC, entry_time ASC, id ASC FOR UPDATE");
+    $stmt->execute([$personId, $type]);
+    $rows = $stmt->fetchAll();
+    $open = 0;
+    foreach ($rows as $row) {
+        $open += max(0, paisa($row['amount']) - paisa($row['paid_amount']));
+    }
+    if ($open <= 0) {
+        throw new RuntimeException($type === 'lena' ? 'Is person se koi lena baqi nahi.' : 'Is person ko koi dena baqi nahi.');
+    }
+    if ($payPaisa > $open) {
+        throw new RuntimeException('Payment remaining balance se zyada nahi ho sakti.');
+    }
+
+    $left = $payPaisa;
+    $ins = db()->prepare('INSERT INTO udhaar_payments (udhaar_id, amount, paid_date, paid_time, payment_method, note) VALUES (?,?,?,?,?,?)');
+    $upd = db()->prepare('UPDATE udhaar SET paid_amount = ?, status = ? WHERE id = ?');
+    $applied = 0;
+    foreach ($rows as $row) {
+        if ($left <= 0) {
+            break;
+        }
+        $remaining = max(0, paisa($row['amount']) - paisa($row['paid_amount']));
+        if ($remaining <= 0) {
+            continue;
+        }
+        $take = min($left, $remaining);
+        $ins->execute([(int) $row['id'], from_paisa($take), $date, $time, $method, $note]);
+        $paid = paisa($row['paid_amount']) + $take;
+        $status = $paid >= paisa($row['amount']) ? 'settled' : 'pending';
+        $upd->execute([from_paisa($paid), $status, (int) $row['id']]);
+        $left -= $take;
+        $applied++;
+    }
+    return $applied;
 }
 
 function setting(string $key, ?string $default = null): ?string
@@ -148,13 +385,38 @@ function format_pkr_paisa(int $paisa, bool $withLabel = true): string
     return format_pkr($paisa / 100, $withLabel);
 }
 
-function format_date(?string $date): string
+function format_date(?string $date, ?string $time = null): string
 {
     if (!$date) {
         return '—';
     }
     $t = strtotime($date);
-    return $t ? date('d-M-Y', $t) : e($date);
+    if (!$t) {
+        return $date;
+    }
+    $out = date('d-M-Y', $t);
+    $clock = time_input($time);
+    if ($clock !== '') {
+        $out .= ' ' . date('h:i A', strtotime($clock));
+    }
+    return $out;
+}
+
+function time_input(?string $time): string
+{
+    $time = trim((string) $time);
+    return preg_match('/^([01]\d|2[0-3]):[0-5]\d/', $time, $m) ? $m[0] : '';
+}
+
+function valid_time(?string $time): bool
+{
+    return is_string($time) && preg_match('/^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/', $time) === 1;
+}
+
+function normalize_time(?string $time): ?string
+{
+    $clock = time_input($time);
+    return $clock === '' ? null : $clock . ':00';
 }
 
 function month_label(string $ym): string

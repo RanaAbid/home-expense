@@ -9,7 +9,7 @@ $prev = month_shift($month, -1);
 $stmt = db()->prepare('SELECT * FROM income WHERE income_date BETWEEN ? AND ?');
 $stmt->execute([month_start($prev), month_end($prev)]);
 $rows = $stmt->fetchAll();
-$ins = db()->prepare('INSERT INTO income (user_id, title, source, amount, income_date, payment_method, is_recurring, note) VALUES (?,?,?,?,?,?,?,?)');
+$ins = db()->prepare('INSERT INTO income (user_id, title, source, amount, income_date, income_time, payment_method, is_recurring, note) VALUES (?,?,?,?,?,?,?,?,?)');
 $exists = db()->prepare('SELECT id FROM income WHERE title = ? AND source = ? AND amount = ? AND income_date BETWEEN ? AND ? LIMIT 1');
 $n = 0;
 foreach ($rows as $r) {
@@ -19,7 +19,7 @@ foreach ($rows as $r) {
     if ($exists->fetch()) {
         continue;
     }
-    $ins->execute([$userId, $r['title'], $r['source'], $r['amount'], $date, $r['payment_method'], $r['is_recurring'], $r['note']]);
+    $ins->execute([$userId, $r['title'], $r['source'], $r['amount'], $date, $r['income_time'] ?? null, $r['payment_method'], $r['is_recurring'], $r['note']]);
     $n++;
 }
 json_out(['ok' => true, 'message' => $n . ' income entries copied']);

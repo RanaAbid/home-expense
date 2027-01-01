@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 require_csrf();
 
-$tables = ['users', 'categories', 'income', 'fixed_templates', 'expenses', 'budgets', 'savings_goals', 'committee', 'settings', 'udhaar'];
+$tables = ['users', 'categories', 'income', 'fixed_templates', 'expenses', 'budgets', 'savings_goals', 'committee', 'settings', 'udhaar_people', 'udhaar', 'udhaar_payments'];
 
 try {
     if (empty($_FILES['backup']['tmp_name']) || !is_uploaded_file($_FILES['backup']['tmp_name'])) {
@@ -58,6 +58,10 @@ try {
     }
     db()->exec('SET FOREIGN_KEY_CHECKS=1');
     db()->commit();
+    clear_app_schema_ready();
+    ensure_time_columns(db());
+    ensure_udhaar_schema(db());
+    mark_app_schema_ready();
     flash('success', 'Backup restored successfully.');
 } catch (Throwable $e) {
     if (db()->inTransaction()) {

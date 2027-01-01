@@ -33,7 +33,7 @@ require dirname(__DIR__, 2) . '/includes/header.php';
   <?php foreach ($bills as $b): ?>
     <tr>
       <td><?= e($b['title']) ?></td>
-      <td class="<?= ($b['status']==='unpaid' && $b['due_date'] < date('Y-m-d')) ? 'overdue' : '' ?>"><?= e(format_date($b['due_date'])) ?></td>
+      <td class="<?= ($b['status']==='unpaid' && $b['due_date'] < date('Y-m-d')) ? 'overdue' : '' ?>"><?= e(format_date($b['due_date'], $b['due_time'] ?? null)) ?></td>
       <td><input class="form-control inline-amount bill-amt" data-id="<?= (int)$b['id'] ?>" type="number" step="0.01" value="<?= e($b['amount']) ?>" <?= is_admin()?'':'readonly' ?>></td>
       <td><button class="btn btn-sm <?= $b['status']==='paid'?'badge-paid':'badge-unpaid' ?>" data-toggle-paid="<?= e(url('modules/expenses/toggle.php')) ?>" data-id="<?= (int)$b['id'] ?>"><?= e($b['status']) ?></button></td>
     </tr>

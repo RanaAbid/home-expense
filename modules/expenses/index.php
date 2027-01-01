@@ -13,7 +13,7 @@ if ($cat) { $sql .= ' AND e.category_id=?'; $args[] = $cat; }
 if (in_array($status, ['paid','unpaid'], true)) { $sql .= ' AND e.status=?'; $args[] = $status; }
 if ($method !== '' && isset(payment_methods()[$method])) { $sql .= ' AND e.payment_method=?'; $args[] = $method; }
 if ($q !== '') { $like = like_term($q); $sql .= ' AND (e.title LIKE ? ESCAPE \'\\\\\' OR e.note LIKE ? ESCAPE \'\\\\\')'; $args[] = $like; $args[] = $like; }
-$sql .= ' ORDER BY e.expense_date DESC, e.id DESC';
+$sql .= ' ORDER BY e.expense_date DESC, e.expense_time DESC, e.id DESC';
 $stmt = db()->prepare($sql); $stmt->execute($args); $rows = $stmt->fetchAll();
 $total = 0; foreach ($rows as $r) $total += paisa($r['amount']);
 $cats = categories_list('expense');
@@ -55,7 +55,7 @@ require dirname(__DIR__, 2) . '/includes/header.php';
 <div class="table-wrap"><table class="table-lux"><thead><tr><th>Date</th><th>Title</th><th>Category</th><th>Status</th><th>Method</th><th>Amount</th><th></th></tr></thead><tbody>
 <?php foreach ($rows as $r): ?>
 <tr>
-  <td><?= e(format_date($r['expense_date'])) ?></td>
+  <td><?= e(format_date($r['expense_date'], $r['expense_time'] ?? null)) ?></td>
   <td><?= e($r['title']) ?><?php if ($r['attachment']): ?> · <a href="<?= e(url('modules/expenses/attachment.php')) ?>?f=<?= e($r['attachment']) ?>" target="_blank">Bill</a><?php endif; ?></td>
   <td><i class="bi <?= e($r['icon']) ?>"></i> <?= e($r['category_name']) ?></td>
   <td><button class="btn btn-sm <?= $r['status']==='paid'?'badge-paid':'badge-unpaid' ?>" data-toggle-paid="<?= e(url('modules/expenses/toggle.php')) ?>" data-id="<?= (int)$r['id'] ?>"><?= e($r['status']) ?></button></td>
@@ -80,7 +80,9 @@ require dirname(__DIR__, 2) . '/includes/header.php';
     <div class="col-md-6"><label class="form-label">Category</label><select class="form-select" name="category_id" id="ex_cat"><?php foreach ($cats as $c): ?><option value="<?= (int)$c['id'] ?>" data-name="<?= e($c['name']) ?>"><?= e($c['name']) ?></option><?php endforeach; ?></select></div>
     <div class="col-md-6"><label class="form-label">Amount</label><input class="form-control" type="number" step="0.01" min="0.01" name="amount" id="ex_amount" required></div>
     <div class="col-md-6"><label class="form-label">Date</label><input class="form-control" type="date" name="expense_date" id="ex_date" value="<?= e((date('Y-m') === $month) ? date('Y-m-d') : $month . '-01') ?>" required></div>
+    <div class="col-md-6"><label class="form-label">Time</label><input class="form-control" type="time" name="expense_time" id="ex_time" value="<?= e(date('H:i')) ?>" required></div>
     <div class="col-md-6"><label class="form-label">Due date</label><input class="form-control" type="date" name="due_date" id="ex_due"></div>
+    <div class="col-md-6"><label class="form-label">Due time</label><input class="form-control" type="time" name="due_time" id="ex_due_time"></div>
     <div class="col-md-6"><label class="form-label">Status</label><select class="form-select" name="status" id="ex_status"><option value="paid">Paid</option><option value="unpaid">Unpaid</option></select></div>
     <div class="col-md-6"><label class="form-label">Payment method</label><select class="form-select" name="payment_method" id="ex_method"><?php foreach (payment_methods() as $k=>$v): ?><option value="<?= e($k) ?>"><?= e($v) ?></option><?php endforeach; ?></select></div>
     <div class="col-12"><label class="form-label">Bill photo / PDF</label><input class="form-control" type="file" name="attachment" accept=".jpg,.jpeg,.png,.webp,.pdf"></div>
@@ -99,7 +101,7 @@ if (preset) {
 document.querySelectorAll('.edit-exp').forEach(btn => btn.addEventListener('click', () => {
   const r = JSON.parse(btn.dataset.row);
   ex_id.value=r.id; ex_title.value=r.title; ex_cat.value=r.category_id; ex_amount.value=r.amount;
-  ex_date.value=r.expense_date; ex_due.value=r.due_date||''; ex_status.value=r.status; ex_method.value=r.payment_method; ex_note.value=r.note||'';
+  ex_date.value=r.expense_date; ex_time.value=(r.expense_time||'').slice(0,5); ex_due.value=r.due_date||''; ex_due_time.value=(r.due_time||'').slice(0,5); ex_status.value=r.status; ex_method.value=r.payment_method; ex_note.value=r.note||'';
   new bootstrap.Modal('#expModal').show();
 }));
 </script>

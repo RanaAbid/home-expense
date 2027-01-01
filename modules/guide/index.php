@@ -38,6 +38,7 @@ $steps = [
       <li>Mahine ke start par fixed bills generate karo.</li>
       <li>Income add karo.</li>
       <li>Rozana random expenses likho.</li>
+      <li>Udhaar khata mein lena/dena, date time aur payments likho.</li>
       <li>Gas/bijli aaye to amount update karo.</li>
       <li>Month end par report + backup.</li>
     </ol>

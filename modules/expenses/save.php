@@ -10,7 +10,9 @@ try {
     $categoryId = (int) ($_POST['category_id'] ?? 0);
     $amount = (string) ($_POST['amount'] ?? '');
     $date = (string) ($_POST['expense_date'] ?? '');
+    $time = (string) ($_POST['expense_time'] ?? '');
     $due = trim((string) ($_POST['due_date'] ?? '')) ?: null;
+    $dueTime = trim((string) ($_POST['due_time'] ?? '')) ?: null;
     $status = ($_POST['status'] ?? 'unpaid') === 'paid' ? 'paid' : 'unpaid';
     $method = (string) ($_POST['payment_method'] ?? 'cash');
     $note = trim((string) ($_POST['note'] ?? ''));
@@ -28,9 +30,17 @@ try {
     if (!valid_date($date)) {
         json_out(['ok' => false, 'error' => 'Enter a valid date.'], 422);
     }
+    if (!valid_time($time)) {
+        json_out(['ok' => false, 'error' => 'Enter a valid time.'], 422);
+    }
+    $time = normalize_time($time);
     if ($due !== null && !valid_date($due)) {
         json_out(['ok' => false, 'error' => 'Enter a valid due date.'], 422);
     }
+    if ($due !== null && !valid_time($dueTime)) {
+        json_out(['ok' => false, 'error' => 'Enter a valid due time.'], 422);
+    }
+    $dueTime = $due === null ? null : normalize_time($dueTime);
 
     $cat = db()->prepare('SELECT id FROM categories WHERE id = ? AND type = "expense"');
     $cat->execute([$categoryId]);
@@ -51,8 +61,8 @@ try {
             $old = db()->prepare('SELECT attachment FROM expenses WHERE id = ?');
             $old->execute([$id]);
             $prev = $old->fetch();
-            $stmt = db()->prepare('UPDATE expenses SET category_id=?, title=?, amount=?, expense_date=?, due_date=?, status=?, payment_method=?, attachment=?, note=?, updated_at=NOW() WHERE id=?');
-            $stmt->execute([$categoryId, $title, from_paisa(paisa($amount)), $date, $due, $status, $method, $attachment, $note, $id]);
+            $stmt = db()->prepare('UPDATE expenses SET category_id=?, title=?, amount=?, expense_date=?, expense_time=?, due_date=?, due_time=?, status=?, payment_method=?, attachment=?, note=?, updated_at=NOW() WHERE id=?');
+            $stmt->execute([$categoryId, $title, from_paisa(paisa($amount)), $date, $time, $due, $dueTime, $status, $method, $attachment, $note, $id]);
             if (!empty($prev['attachment'])) {
                 $p = dirname(__DIR__, 2) . '/uploads/bills/' . basename($prev['attachment']);
                 if (is_file($p)) {
@@ -60,14 +70,14 @@ try {
                 }
             }
         } else {
-            $stmt = db()->prepare('UPDATE expenses SET category_id=?, title=?, amount=?, expense_date=?, due_date=?, status=?, payment_method=?, note=?, updated_at=NOW() WHERE id=?');
-            $stmt->execute([$categoryId, $title, from_paisa(paisa($amount)), $date, $due, $status, $method, $note, $id]);
+            $stmt = db()->prepare('UPDATE expenses SET category_id=?, title=?, amount=?, expense_date=?, expense_time=?, due_date=?, due_time=?, status=?, payment_method=?, note=?, updated_at=NOW() WHERE id=?');
+            $stmt->execute([$categoryId, $title, from_paisa(paisa($amount)), $date, $time, $due, $dueTime, $status, $method, $note, $id]);
         }
         json_out(['ok' => true, 'message' => 'Expense updated', 'month' => substr($date, 0, 7)]);
     }
 
-    $stmt = db()->prepare('INSERT INTO expenses (user_id, category_id, title, amount, expense_date, due_date, status, payment_method, is_fixed, attachment, note) VALUES (?,?,?,?,?,?,?,?,0,?,?)');
-    $stmt->execute([$userId, $categoryId, $title, from_paisa(paisa($amount)), $date, $due, $status, $method, $attachment, $note]);
+    $stmt = db()->prepare('INSERT INTO expenses (user_id, category_id, title, amount, expense_date, expense_time, due_date, due_time, status, payment_method, is_fixed, attachment, note) VALUES (?,?,?,?,?,?,?,?,?,?,0,?,?)');
+    $stmt->execute([$userId, $categoryId, $title, from_paisa(paisa($amount)), $date, $time, $due, $dueTime, $status, $method, $attachment, $note]);
     json_out(['ok' => true, 'message' => 'Expense added', 'month' => substr($date, 0, 7)]);
 } catch (Throwable $e) {
     app_log($e->getMessage());

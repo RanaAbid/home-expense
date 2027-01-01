@@ -16,7 +16,7 @@ require dirname(__DIR__, 2) . '/includes/header.php';
     <div class="d-flex justify-content-between"><h3 style="font-family:var(--serif);margin:0"><?= e($g['title']) ?></h3><span class="muted"><?= e($g['status']) ?></span></div>
     <div class="mt-2"><?= e(format_pkr($g['saved_amount'])) ?> of <?= e(format_pkr($g['target_amount'])) ?></div>
     <div class="progress-lux mt-2"><span data-width="<?= e((string) min(100,$pct)) ?>"></span></div>
-    <div class="muted mt-1"><?= number_format($pct,0) ?>% · Target <?= e(format_date($g['target_date'])) ?></div>
+    <div class="muted mt-1"><?= number_format($pct,0) ?>% · Target <?= e(format_date($g['target_date'], $g['target_time'] ?? null)) ?></div>
     <?php if (is_admin()): ?>
     <form class="d-flex gap-2 mt-2" data-ajax action="<?= e(url('modules/savings/add.php')) ?>">
       <?= csrf_field() ?><input type="hidden" name="action" value="add_saved"><input type="hidden" name="id" value="<?= (int)$g['id'] ?>">
@@ -36,7 +36,8 @@ require dirname(__DIR__, 2) . '/includes/header.php';
     <div class="col-12"><input class="form-control" name="title" id="sg_title" placeholder="Goal title" required></div>
     <div class="col-md-6"><input class="form-control" type="number" step="0.01" name="target_amount" id="sg_target" placeholder="Target" required></div>
     <div class="col-md-6"><input class="form-control" type="number" step="0.01" name="saved_amount" id="sg_saved" placeholder="Saved so far" value="0"></div>
-    <div class="col-md-6"><input class="form-control" type="date" name="target_date" id="sg_date"></div>
+    <div class="col-md-6"><label class="form-label">Target date</label><input class="form-control" type="date" name="target_date" id="sg_date"></div>
+    <div class="col-md-6"><label class="form-label">Target time</label><input class="form-control" type="time" name="target_time" id="sg_time"></div>
     <div class="col-md-6"><select class="form-select" name="status" id="sg_status"><option value="active">Active</option><option value="paused">Paused</option><option value="completed">Completed</option></select></div>
     <div class="col-12"><textarea class="form-control" name="note" id="sg_note" placeholder="Note"></textarea></div>
   </div>
@@ -44,12 +45,12 @@ require dirname(__DIR__, 2) . '/includes/header.php';
 </form></div></div>
 <script>
 document.querySelector('[data-bs-target="#goalModal"]')?.addEventListener('click', () => {
-  sg_id.value=''; sg_title.value=''; sg_target.value=''; sg_saved.value='0'; sg_date.value=''; sg_status.value='active'; sg_note.value='';
+  sg_id.value=''; sg_title.value=''; sg_target.value=''; sg_saved.value='0'; sg_date.value=''; sg_time.value=''; sg_status.value='active'; sg_note.value='';
 });
 document.querySelectorAll('.edit-goal').forEach(btn => btn.addEventListener('click', () => {
   const r = JSON.parse(btn.dataset.row);
   sg_id.value=r.id; sg_title.value=r.title; sg_target.value=r.target_amount; sg_saved.value=r.saved_amount;
-  sg_date.value=r.target_date||''; sg_status.value=r.status; sg_note.value=r.note||'';
+  sg_date.value=r.target_date||''; sg_time.value=(r.target_time||'').slice(0,5); sg_status.value=r.status; sg_note.value=r.note||'';
   new bootstrap.Modal('#goalModal').show();
 }));
 </script>

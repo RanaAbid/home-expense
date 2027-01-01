@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS income (
   source VARCHAR(80) NOT NULL,
   amount DECIMAL(12,2) NOT NULL,
   income_date DATE NOT NULL,
+  income_time TIME NULL,
   payment_method VARCHAR(40) NOT NULL DEFAULT 'cash',
   is_recurring TINYINT(1) NOT NULL DEFAULT 0,
   note TEXT NULL,
@@ -57,7 +58,9 @@ CREATE TABLE IF NOT EXISTS expenses (
   title VARCHAR(160) NOT NULL,
   amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
   expense_date DATE NOT NULL,
+  expense_time TIME NULL,
   due_date DATE NULL,
+  due_time TIME NULL,
   status ENUM('paid','unpaid') NOT NULL DEFAULT 'unpaid',
   payment_method ENUM('cash','bank','easypaisa','jazzcash','card','other') NOT NULL DEFAULT 'cash',
   is_fixed TINYINT(1) NOT NULL DEFAULT 0,
@@ -91,6 +94,7 @@ CREATE TABLE IF NOT EXISTS savings_goals (
   target_amount DECIMAL(12,2) NOT NULL,
   saved_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
   target_date DATE NULL,
+  target_time TIME NULL,
   note TEXT NULL,
   status ENUM('active','completed','paused') NOT NULL DEFAULT 'active'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -110,15 +114,46 @@ CREATE TABLE IF NOT EXISTS settings (
   `value` TEXT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS udhaar_people (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  phone VARCHAR(30) NULL,
+  note TEXT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_udhaar_person_name (name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS udhaar (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  person_id INT UNSIGNED NULL,
   person_name VARCHAR(120) NOT NULL,
   type ENUM('lena','dena') NOT NULL,
   amount DECIMAL(12,2) NOT NULL,
+  paid_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
   date DATE NOT NULL,
+  entry_time TIME NULL,
   due_date DATE NULL,
+  due_time TIME NULL,
+  payment_method VARCHAR(40) NOT NULL DEFAULT 'cash',
   status ENUM('pending','settled') NOT NULL DEFAULT 'pending',
-  note TEXT NULL
+  note TEXT NULL,
+  KEY idx_udhaar_person (person_id),
+  KEY idx_udhaar_status (status, type),
+  KEY idx_udhaar_due (status, due_date),
+  CONSTRAINT fk_udhaar_person FOREIGN KEY (person_id) REFERENCES udhaar_people(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS udhaar_payments (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  udhaar_id INT UNSIGNED NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  paid_date DATE NOT NULL,
+  paid_time TIME NOT NULL,
+  payment_method VARCHAR(40) NOT NULL DEFAULT 'cash',
+  note TEXT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_udhaar_pay_entry (udhaar_id),
+  CONSTRAINT fk_udhaar_pay_entry FOREIGN KEY (udhaar_id) REFERENCES udhaar(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;

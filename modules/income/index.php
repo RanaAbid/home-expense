@@ -7,7 +7,7 @@ $q = trim((string)($_GET['q'] ?? ''));
 $sql = 'SELECT * FROM income WHERE income_date BETWEEN ? AND ?';
 $args = [month_start($month), month_end($month)];
 if ($q !== '') { $like = like_term($q); $sql .= ' AND (title LIKE ? ESCAPE \'\\\\\' OR source LIKE ? ESCAPE \'\\\\\' OR note LIKE ? ESCAPE \'\\\\\')'; $args[] = $like; $args[] = $like; $args[] = $like; }
-$sql .= ' ORDER BY income_date DESC, id DESC';
+$sql .= ' ORDER BY income_date DESC, income_time DESC, id DESC';
 $stmt = db()->prepare($sql); $stmt->execute($args); $rows = $stmt->fetchAll();
 $total = 0; foreach ($rows as $r) $total += paisa($r['amount']);
 $sources = categories_list('income');
@@ -34,7 +34,7 @@ require dirname(__DIR__, 2) . '/includes/header.php';
 <div class="table-wrap"><table class="table-lux"><thead><tr><th>Date</th><th>Title</th><th>Source</th><th>Method</th><th>Amount</th><th></th></tr></thead><tbody>
 <?php foreach ($rows as $r): ?>
 <tr>
-  <td><?= e(format_date($r['income_date'])) ?></td>
+  <td><?= e(format_date($r['income_date'], $r['income_time'] ?? null)) ?></td>
   <td><?= e($r['title']) ?><?php if ($r['is_recurring']): ?> <span class="muted">recurring</span><?php endif; ?></td>
   <td><?= e($r['source']) ?></td>
   <td><?= e($r['payment_method']) ?></td>
@@ -58,6 +58,7 @@ require dirname(__DIR__, 2) . '/includes/header.php';
     <div class="col-md-6"><label class="form-label">Source</label><select class="form-select" name="source" id="inc_source"><?php foreach ($sources as $s): ?><option><?= e($s['name']) ?></option><?php endforeach; ?></select></div>
     <div class="col-md-6"><label class="form-label">Amount</label><input class="form-control" type="number" step="0.01" min="0.01" name="amount" id="inc_amount" required></div>
     <div class="col-md-6"><label class="form-label">Date</label><input class="form-control" type="date" name="income_date" id="inc_date" value="<?= e($month) ?>-01" required></div>
+    <div class="col-md-6"><label class="form-label">Time</label><input class="form-control" type="time" name="income_time" id="inc_time" value="<?= e(date('H:i')) ?>" required></div>
     <div class="col-md-6"><label class="form-label">Payment method</label><select class="form-select" name="payment_method" id="inc_method"><?php foreach (payment_methods() as $k=>$v): ?><option value="<?= e($k) ?>"><?= e($v) ?></option><?php endforeach; ?></select></div>
     <div class="col-12"><label><input type="checkbox" name="is_recurring" id="inc_rec" value="1"> Recurring</label></div>
     <div class="col-12"><label class="form-label">Note</label><textarea class="form-control" name="note" id="inc_note"></textarea></div>
@@ -71,7 +72,7 @@ document.getElementById('copyIncome')?.addEventListener('click', async () => {
 document.querySelectorAll('.edit-income').forEach(btn => btn.addEventListener('click', () => {
   const r = JSON.parse(btn.dataset.row);
   inc_id.value = r.id; inc_title.value = r.title; inc_source.value = r.source; inc_amount.value = r.amount;
-  inc_date.value = r.income_date; inc_method.value = r.payment_method; inc_note.value = r.note || ''; inc_rec.checked = r.is_recurring == 1;
+  inc_date.value = r.income_date; inc_time.value = (r.income_time || '').slice(0, 5); inc_method.value = r.payment_method; inc_note.value = r.note || ''; inc_rec.checked = r.is_recurring == 1;
   new bootstrap.Modal('#incomeModal').show();
 }));
 document.getElementById('incomeModal')?.addEventListener('hidden.bs.modal', () => { inc_id.value=''; });

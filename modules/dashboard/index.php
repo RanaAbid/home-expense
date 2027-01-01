@@ -47,16 +47,16 @@ $rem = db()->prepare("SELECT * FROM expenses WHERE status='unpaid' AND due_date 
 $rem->execute([$soon]);
 $reminders = $rem->fetchAll();
 
-$recentInc = db()->prepare('SELECT title, amount, income_date AS dt, "income" AS kind FROM income WHERE income_date BETWEEN ? AND ? ORDER BY income_date DESC, id DESC LIMIT 6');
+$recentInc = db()->prepare('SELECT title, amount, income_date AS dt, income_time AS tm, "income" AS kind FROM income WHERE income_date BETWEEN ? AND ? ORDER BY income_date DESC, income_time DESC, id DESC LIMIT 6');
 $recentInc->execute([month_start($month), month_end($month)]);
-$recentExp = db()->prepare('SELECT title, amount, expense_date AS dt, "expense" AS kind FROM expenses WHERE expense_date BETWEEN ? AND ? ORDER BY expense_date DESC, id DESC LIMIT 6');
+$recentExp = db()->prepare('SELECT title, amount, expense_date AS dt, expense_time AS tm, "expense" AS kind FROM expenses WHERE expense_date BETWEEN ? AND ? ORDER BY expense_date DESC, expense_time DESC, id DESC LIMIT 6');
 $recentExp->execute([month_start($month), month_end($month)]);
 $recent = array_merge($recentInc->fetchAll(), $recentExp->fetchAll());
-usort($recent, fn($a, $b) => strcmp($b['dt'], $a['dt']));
+usort($recent, fn($a, $b) => strcmp(($b['dt'] ?? '') . ' ' . ($b['tm'] ?? ''), ($a['dt'] ?? '') . ' ' . ($a['tm'] ?? '')));
 $recent = array_slice($recent, 0, 8);
 
-$udLena = paisa(db()->query("SELECT COALESCE(SUM(amount),0) FROM udhaar WHERE type='lena' AND status='pending'")->fetchColumn());
-$udDena = paisa(db()->query("SELECT COALESCE(SUM(amount),0) FROM udhaar WHERE type='dena' AND status='pending'")->fetchColumn());
+$udLena = paisa(db()->query("SELECT COALESCE(SUM(amount - paid_amount),0) FROM udhaar WHERE type='lena' AND status='pending'")->fetchColumn());
+$udDena = paisa(db()->query("SELECT COALESCE(SUM(amount - paid_amount),0) FROM udhaar WHERE type='dena' AND status='pending'")->fetchColumn());
 $goal = db()->query("SELECT * FROM savings_goals WHERE status='active' ORDER BY target_date IS NULL, target_date ASC LIMIT 1")->fetch();
 $budgets = db()->prepare('SELECT b.*, c.name FROM budgets b JOIN categories c ON c.id=b.category_id WHERE b.month=?');
 $budgets->execute([$month]);
@@ -141,7 +141,8 @@ function delta_hint(int $now, int $prev): string {
 <div class="grid-3">
   <div class="lux-card tilt-card"><div class="muted">Top category</div><div class="value" style="font-family:var(--serif);font-size:1.6rem"><?= e($top['name'] ?? '—') ?></div><div><?= $top ? e(format_pkr($top['spent'])) : 'No spending yet' ?></div></div>
   <div class="lux-card tilt-card"><div class="muted">Budget status</div><div class="value" style="font-family:var(--serif);font-size:1.6rem"><?= $over ?> over / <?= $okb ?> ok</div><div class="muted"><?= count($budgetRows) ?> budgets this month</div></div>
-  <div class="lux-card tilt-card"><div class="muted">Udhaar</div><div>Lena hai: <strong><?= e(format_pkr_paisa($udLena)) ?></strong></div><div>Dena hai: <strong><?= e(format_pkr_paisa($udDena)) ?></strong></div>
+  <div class="lux-card tilt-card"><div class="muted">Udhaar khata</div><div>Lena hai: <strong><?= e(format_pkr_paisa($udLena)) ?></strong></div><div>Dena hai: <strong><?= e(format_pkr_paisa($udDena)) ?></strong></div>
+    <div class="mt-2"><a href="<?= e(url('modules/udhaar/index.php')) ?>">Open khata</a></div>
     <?php if ($goal): $gp = paisa($goal['target_amount']) > 0 ? (paisa($goal['saved_amount']) / paisa($goal['target_amount'])) * 100 : 0; ?>
       <div class="mt-2 muted">Nearest goal: <?= e($goal['title']) ?> (<?= number_format($gp, 0) ?>%)</div>
     <?php endif; ?>
@@ -160,7 +161,7 @@ function delta_hint(int $now, int $prev): string {
     <?php if (!$reminders): ?><div class="empty-state">No unpaid bills due in the next 7 days.</div>
     <?php else: foreach ($reminders as $r): $late = $r['due_date'] < $today; ?>
       <div class="d-flex justify-content-between py-2 border-bottom" style="border-color:var(--line)!important">
-        <div><strong class="<?= $late ? 'overdue' : '' ?>"><?= e($r['title']) ?></strong><div class="muted"><?= $late ? 'Overdue' : 'Due' ?> <?= e(format_date($r['due_date'])) ?></div></div>
+        <div><strong class="<?= $late ? 'overdue' : '' ?>"><?= e($r['title']) ?></strong><div class="muted"><?= $late ? 'Overdue' : 'Due' ?> <?= e(format_date($r['due_date'], $r['due_time'] ?? null)) ?></div></div>
         <div class="amount"><?= e(format_pkr($r['amount'])) ?></div>
       </div>
     <?php endforeach; endif; ?>
@@ -170,7 +171,7 @@ function delta_hint(int $now, int $prev): string {
     <?php if (!$recent): ?><div class="empty-state">No transactions this month. Add income or an expense to begin.</div>
     <?php else: foreach ($recent as $r): ?>
       <div class="d-flex justify-content-between py-2">
-        <div><strong><?= e($r['title']) ?></strong><div class="muted"><?= e(format_date($r['dt'])) ?> · <?= e($r['kind']) ?></div></div>
+        <div><strong><?= e($r['title']) ?></strong><div class="muted"><?= e(format_date($r['dt'], $r['tm'] ?? null)) ?> · <?= e($r['kind']) ?></div></div>
         <div class="amount"><?= $r['kind']==='income'?'+':'-' ?><?= e(format_pkr($r['amount'])) ?></div>
       </div>
     <?php endforeach; endif; ?>
